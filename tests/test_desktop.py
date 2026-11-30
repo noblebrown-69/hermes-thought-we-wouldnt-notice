@@ -4,7 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
-import desktop_bridge
+from hermes_twwn import desktop_bridge
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -38,10 +38,7 @@ def publish_coin(drop: dict[str, Any] | None) -> bool:
     """Broadcast the drop. False when Desktop will not hear it."""
     payload = coin_payload(drop)
     try:
-        try:
-            from cabinet_page import cabinet_popup_html
-        except ImportError:  # packaged as a module
-            from .cabinet_page import cabinet_popup_html
+        from .cabinet_page import cabinet_popup_html
         payload["html"] = cabinet_popup_html()
     except Exception:
         logger.exception("could not attach the cabinet page to the Desktop event")

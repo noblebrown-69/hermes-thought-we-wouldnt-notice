@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8
+
+- **No generic top-level modules.** `quarter.py`, `cabinet_state.py`, `cabinet_page.py` and `desktop_bridge.py` moved into the `hermes_twwn` package. The plugin entry uses package-relative imports only and never edits `sys.path` (0.1.7 still did when `__init__.py` was imported as a loose module). Nothing in the plugin can answer an import of a Hermes or stdlib name.
+- **`/cabinet` works in the dashboard.** The dashboard imports `dashboard/plugin_api.py` on its own, so 0.1.7's `from cabinet_page import ...` / `from ..cabinet_page import ...` both failed there ("attempted relative import with no known parent package"). The API now loads this install's `hermes_twwn` by path under a private module name and serves the popup from it.
+- **Regression tests.** `tests/test_no_shadowing.py` loads the plugin the way the gateway and the dashboard do, in a fresh interpreter, and checks `sys.path` and core-name resolution; `tests/test_dashboard_standalone.py` loads the dashboard API alone and renders `/cabinet`.
+
 ## 0.1.7
 
 - The dashboard hero loads `assets/banner.jpg` through the authenticated plugin API (`authedFetch` plus `?profile=`), so the art shows on a profile-local install instead of the placeholder card.

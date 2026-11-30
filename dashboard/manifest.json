@@ -3,7 +3,7 @@
   "label": "Thought We Wouldn't Notice",
   "description": "Insert a quarter, get a tiny original space-bug shooter, and a wry \"thought we wouldn't notice\" line.",
   "icon": "Zap",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "tab": {
     "path": "/thought-we-wouldnt-notice",
     "position": "end"

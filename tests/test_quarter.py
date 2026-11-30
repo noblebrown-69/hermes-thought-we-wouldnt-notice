@@ -1,6 +1,6 @@
 """Whole-message quarter matching."""
 
-import quarter
+from hermes_twwn import quarter
 
 
 POSITIVES = [

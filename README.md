@@ -9,7 +9,7 @@
   and a wry "thought we wouldn't notice" line.
 </p>
 
-Version 0.1.7. A short Hermes Agent plugin: if a chat message is only a quarter, Hermes does not ask the model what to do with it. Hermes Desktop opens Top Sails over the window. The web dashboard grows the same cabinet if that page is open.
+Version 0.1.8. A short Hermes Agent plugin: if a chat message is only a quarter, Hermes does not ask the model what to do with it. Hermes Desktop opens Top Sails over the window. The web dashboard grows the same cabinet if that page is open.
 
 The in-game title is **Top Sails**. Bugs, ship, and tones are original geometry and oscillators drawn for this plugin. The dashboard tab explains the joke and has a Play Top Sails button, so you can start a game without sending a quarter first. The hero on that page is `assets/banner.jpg` (16:9). The catalog cover is `assets/catalog.jpg` (2:1).
 
@@ -113,15 +113,17 @@ From the plugin root:
 python3 -m pytest
 ```
 
-`pytest.ini` keeps collection inside `tests/`. Do not run pytest against the package directory itself, or it will try to import `__init__.py` as a test module.
+`pytest.ini` keeps collection inside `tests/` and loads `tests/plugin_root_dir.py`, which tells pytest the plugin root is a plain folder, so it never imports `__init__.py` as a loose module.
 
 ## Layout
 
 ```
 plugin.yaml                 manifest
 __init__.py                 pre_llm_call, /quarter, hermes thought-we-wouldnt-notice
-quarter.py                  whole-message matcher
-cabinet_state.py            quarter ledger and high score
+hermes_twwn/quarter.py      whole-message matcher
+hermes_twwn/cabinet_state.py  quarter ledger and high score
+hermes_twwn/cabinet_page.py   self-contained Top Sails page for the popup
+hermes_twwn/desktop_bridge.py tells Hermes Desktop a quarter dropped
 assets/banner.jpg           16:9 dashboard hero, served at GET /banner
 assets/catalog.jpg          2:1 catalog cover (1200×600)
 dashboard/manifest.json     tab, overlay slot, API

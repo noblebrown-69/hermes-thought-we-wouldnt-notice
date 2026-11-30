@@ -18,7 +18,7 @@ def test_drop_then_score_roundtrip(cabinet_home):
     assert empty.status_code == 200
     assert empty.json()["total"] == 0
 
-    import cabinet_state
+    from hermes_twwn import cabinet_state
 
     cabinet_state.record_drop(session_id="dash", source="message")
     fresh = client.get("/api/plugins/thought-we-wouldnt-notice/drops", params={"since": 0})

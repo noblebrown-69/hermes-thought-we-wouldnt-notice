@@ -2,8 +2,8 @@
 
 import argparse
 
-import cabinet_state
-import quarter
+from hermes_twwn import cabinet_state
+from hermes_twwn import quarter
 
 
 def test_register_hooks_and_commands(plugin, ctx):

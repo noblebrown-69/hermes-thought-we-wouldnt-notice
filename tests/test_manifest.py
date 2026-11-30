@@ -10,14 +10,14 @@ def test_manifest_matches_plugin_yaml():
     manifest = json.loads((ROOT / "dashboard" / "manifest.json").read_text(encoding="utf-8"))
     text = (ROOT / "plugin.yaml").read_text(encoding="utf-8")
     assert manifest["name"] == "thought-we-wouldnt-notice"
-    assert manifest["version"] == "0.1.7"
+    assert manifest["version"] == "0.1.8"
     assert manifest["entry"] == "dist/index.js"
     assert manifest["css"] == "dist/style.css"
     assert manifest["api"] == "plugin_api.py"
     assert manifest["tab"]["path"] == "/thought-we-wouldnt-notice"
     assert "overlay" in manifest["slots"]
     assert "name: thought-we-wouldnt-notice" in text
-    assert "version: 0.1.7" in text
+    assert "version: 0.1.8" in text
     assert (ROOT / "desktop" / "plugin.js").is_file()
     assert (ROOT / "assets" / "banner.jpg").is_file()
     assert (ROOT / "assets" / "catalog.jpg").is_file()

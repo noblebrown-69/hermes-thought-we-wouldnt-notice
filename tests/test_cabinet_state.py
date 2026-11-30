@@ -2,7 +2,7 @@
 
 import json
 
-import cabinet_state
+from hermes_twwn import cabinet_state
 
 
 def test_drops_increase_and_list_since(cabinet_home):

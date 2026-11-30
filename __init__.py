@@ -8,28 +8,19 @@ from __future__ import annotations
 
 import argparse
 import logging
-import sys
-from pathlib import Path
 from typing import Any, Optional
 
-# Hermes loads this file as a package. pytest may also import it as a loose
-# module because the plugin root has an __init__.py above tests/.
-if __package__ in (None, "", "__init__"):
-    _root = Path(__file__).resolve().parent
-    if str(_root) not in sys.path:
-        sys.path.insert(0, str(_root))
-    from cabinet_state import record_drop, status
-    from desktop_bridge import publish_coin
-    from quarter import NOTICE_LINE, is_quarter_message, message_text
-else:
-    from .cabinet_state import record_drop, status
-    from .desktop_bridge import publish_coin
-    from .quarter import NOTICE_LINE, is_quarter_message, message_text
+# Package-relative imports only. Hermes loads this folder as a namespaced
+# package; the plugin never edits sys.path, so nothing in it can shadow a
+# Hermes or stdlib module.
+from .hermes_twwn.cabinet_state import record_drop, status
+from .hermes_twwn.desktop_bridge import publish_coin
+from .hermes_twwn.quarter import NOTICE_LINE, is_quarter_message, message_text
 
 logger = logging.getLogger(__name__)
 
 CLI_NAME = "thought-we-wouldnt-notice"
-__version__ = "0.1.7"
+__version__ = "0.1.8"
 
 
 def _ring(session_id: str, source: str) -> None:
